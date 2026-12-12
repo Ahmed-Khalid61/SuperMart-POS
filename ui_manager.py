@@ -72,7 +72,7 @@ class ManagerPage(ctk.CTkFrame):
                 messagebox.showerror("Price", "Product not found.", parent=self)
             return
         price = simpledialog.askfloat("Change price", f"New price for {product.name}:",
-                                      parent=self, minvalue=0)
+                                        parent=self, minvalue=0)
         if price is not None:
             try:
                 self.app.service.set_price(sku, price)
@@ -116,7 +116,7 @@ class ManagerPage(ctk.CTkFrame):
         if not username:
             return
         password = simpledialog.askstring("Reset password", f"New password for {username}:",
-                                          parent=self, show="*") or ""
+                                            parent=self, show="*") or ""
         try:
             self.app.service.reset_password(username, password)
             messagebox.showinfo("Password", "Password updated.", parent=self)

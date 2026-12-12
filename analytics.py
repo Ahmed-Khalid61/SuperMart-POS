@@ -17,7 +17,7 @@ def calculate_invoice(items, discount_percent=0, tax_rate=TAX_RATE):
     discount = round(subtotal * discount_percent / 100, 2)
     tax = round((subtotal - discount) * tax_rate, 2)
     return Invoice(0, datetime.now().isoformat(timespec="seconds"), "", "",
-                   list(items), subtotal, discount, tax, round(subtotal - discount + tax, 2))
+                    list(items), subtotal, discount, tax, round(subtotal - discount + tax, 2))
 
 
 class Analytics:

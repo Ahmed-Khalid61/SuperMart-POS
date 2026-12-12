@@ -18,7 +18,7 @@ def button(parent, text, command, color=GREEN, width=110):
     import customtkinter as ctk
     hover = {GREEN: DARK, RED: "#C23A3A", GRAY: "#4F5B55"}.get(color, DARK)
     return ctk.CTkButton(parent, text=text, command=command, width=width, height=38,
-                         fg_color=color, hover_color=hover, font=("Segoe UI", 13, "bold"))
+                            fg_color=color, hover_color=hover, font=("Segoe UI", 13, "bold"))
 
 
 def table(parent, columns, widths, left=(), expand=True, height=None):

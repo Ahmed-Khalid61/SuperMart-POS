@@ -49,9 +49,9 @@ def _begin_page(commands, invoice, page_number):
     _rect(commands, LEFT, 670, RIGHT - LEFT, 48, PALE)
     _line(commands, LEFT, 670, RIGHT, 670, (201, 223, 206))
     labels = [(52, "INVOICE", f"#{invoice.id:06d}"),
-              (178, "DATE", invoice.created_at.replace("T", " ")[:22]),
-              (341, "CASHIER", invoice.cashier[:22]),
-              (454, "PAYMENT", invoice.method[:14])]
+                (178, "DATE", invoice.created_at.replace("T", " ")[:22]),
+                (341, "CASHIER", invoice.cashier[:22]),
+                (454, "PAYMENT", invoice.method[:14])]
     for x, heading, value in labels:
         _text(commands, x, 699, heading, 8, MUTED, True)
         _text(commands, x, 681, value, 9)
@@ -71,8 +71,8 @@ def _footer(commands, page_number):
 
 def _make_pdf(page_streams, title):
     objects = [None, None,
-               b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
-               b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>"]
+                b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
+                b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>"]
     page_ids = []
     for stream in page_streams:
         page_id = len(objects) + 1
@@ -128,8 +128,8 @@ def build_invoice_pdf(invoice, path):
         y -= 25
 
     totals = [("Subtotal", money(invoice.subtotal)),
-              ("Discount", f"-{money(invoice.discount)}"),
-              ("Tax (14%)", money(invoice.tax))]
+                ("Discount", f"-{money(invoice.discount)}"),
+                ("Tax (14%)", money(invoice.tax))]
     if invoice.cash_received is not None:
         totals += [("Cash received", money(invoice.cash_received)), ("Change", money(invoice.change))]
     if y < 145 + 26 * len(totals):

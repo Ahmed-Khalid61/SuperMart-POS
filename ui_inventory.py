@@ -26,10 +26,10 @@ class WarehousePage(ctk.CTkFrame):
         button(bar, "Set expiry", self.set_expiry, GRAY, 110).pack(side="right", padx=(8, 0))
         button(bar, "Add product", self.add, GREEN, 130).pack(side="right", padx=(8, 0))
         self.products = table(box, ("SKU", "Product", "Category", "Price", "Stock", "Expiry", "Status"),
-                              (90, 220, 100, 80, 65, 105, 110), left=("Category", "Expiry", "Status"))
+                                (90, 220, 100, 80, 65, 105, 110), left=("Category", "Expiry", "Status"))
         label(box, "Latest stock movements", 14, TEXT, True).pack(anchor="w", pady=(12, 0))
         self.movements = table(box, ("Time", "SKU", "Change", "Reason", "By"),
-                               (160, 100, 80, 120, 160), left=("Reason", "By"), expand=False, height=5)
+                                (160, 100, 80, 120, 160), left=("Reason", "By"), expand=False, height=5)
         self.refresh()
 
     def refresh(self):
@@ -48,17 +48,17 @@ class WarehousePage(ctk.CTkFrame):
             else:
                 status, tag = "In stock", None
             rows.append((p.sku, (p.sku, p.name, p.category, money(p.price), p.stock,
-                                 p.expiry_date or "Not set", status), tag))
+                                    p.expiry_date or "Not set", status), tag))
         fill(self.products, rows)
         all_products = self.app.service.get_products()
         values = (len(all_products), sum(0 < p.stock <= 10 for p in all_products),
-                  sum(p.stock == 0 for p in all_products),
+                    sum(p.stock == 0 for p in all_products),
                   money(sum(p.price * p.stock for p in all_products)))
         for key, value in zip(self.stats, values):
             self.stats[key].configure(text=str(value))
         fill(self.movements, [
             (str(i), (m["created_at"][11:19], m["sku"], f"{m['quantity_change']:+d}",
-                      m["reason"], m["username"]), None)
+                        m["reason"], m["username"]), None)
             for i, m in enumerate(self.app.service.get_movements(8), 1)
         ])
 
@@ -80,7 +80,7 @@ class WarehousePage(ctk.CTkFrame):
         if sku:
             product = self.app.service.get_product(sku)
             amount = simpledialog.askinteger("Adjust stock", "Counted quantity:", parent=self,
-                                             initialvalue=product.stock, minvalue=0)
+                                                initialvalue=product.stock, minvalue=0)
             if amount is not None:
                 try:
                     self.app.service.set_stock(sku, amount, self.app.user.username)
@@ -94,7 +94,7 @@ class WarehousePage(ctk.CTkFrame):
             return
         product = self.app.service.get_product(sku)
         value = simpledialog.askstring("Expiry date", "Date in YYYY-MM-DD format (blank clears it):",
-                                       parent=self, initialvalue=product.expiry_date or "")
+                                        parent=self, initialvalue=product.expiry_date or "")
         if value is not None:
             try:
                 self.app.service.set_expiry_date(sku, value)
