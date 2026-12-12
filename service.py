@@ -108,7 +108,7 @@ class FreshMartService:
             raise InsufficientStockError("Stock cannot be less than zero.")
         if delta:
             changed = self.db.update_stock(product.sku, int(delta), reason, username,
-                                           datetime.now().isoformat(timespec="seconds"))
+                                        datetime.now().isoformat(timespec="seconds"))
             if not changed:
                 raise NotFoundError("Product not found.")
 
@@ -168,12 +168,12 @@ class FreshMartService:
         else:
             cash_received, change = None, 0.0
         invoice = replace(invoice, cashier=username, method=method,
-                          cash_received=cash_received, change=change)
+                            cash_received=cash_received, change=change)
         try:
             item_rows = [(item.sku, item.name, item.price, item.quantity) for item in invoice.items]
             sale_id = self.db.insert_sale(invoice.created_at, invoice.cashier, invoice.method,
-                                          invoice.subtotal, invoice.discount, invoice.tax, invoice.total,
-                                          invoice.cash_received, invoice.change, item_rows)
+                                            invoice.subtotal, invoice.discount, invoice.tax, invoice.total,
+                                            invoice.cash_received, invoice.change, item_rows)
             invoice = replace(invoice, id=sale_id)
         except sqlite3.IntegrityError as error:
             raise InsufficientStockError("Stock changed while checkout was in progress. Refresh and try again.") from error
@@ -191,8 +191,8 @@ class FreshMartService:
                  f"Cashier: {invoice.cashier}", "-" * 34]
         lines.extend(f"{i.name} x{i.quantity} @ {money(i.price)}  {money(i.total)}" for i in invoice.items)
         lines += ["-" * 34, f"Subtotal: {money(invoice.subtotal)}",
-                  f"Discount: -{money(invoice.discount)}", f"Tax (14%): {money(invoice.tax)}",
-                  f"TOTAL: {money(invoice.total)}", f"Payment: {invoice.method}"]
+                    f"Discount: -{money(invoice.discount)}", f"Tax (14%): {money(invoice.tax)}",
+                    f"TOTAL: {money(invoice.total)}", f"Payment: {invoice.method}"]
         if invoice.cash_received is not None:
             lines += [f"Cash received: {money(invoice.cash_received)}", f"Change: {money(invoice.change)}"]
         lines.append("=" * 38)
