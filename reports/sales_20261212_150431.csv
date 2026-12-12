@@ -1,0 +1,5 @@
+﻿Receipt,Date,Cashier,Method,Subtotal,Discount,Tax,Total
+4,2026-12-12T15:03:19,bokhary,Cash,7.2,0.0,1.01,8.21
+3,2026-12-12T14:00:00,bokhary,Cash,3.6,0.0,0.5,4.1
+2,2026-12-09T20:25:19,bokhary,Card,5.4,0.0,0.76,6.16
+1,2026-12-09T20:24:39,bokhary,Cash,1.8,0.04,0.25,2.01

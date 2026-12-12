@@ -1,0 +1,83 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 3252 >>
+stream
+0.063 0.294 0.169 rg 42.00 738.00 511.00 62.00 re f
+BT /F2 22 Tf 1.000 1.000 1.000 rg 1 0 0 1 190.72 773.00 Tm (FRESHMART) Tj ET
+BT /F1 9 Tf 0.843 0.922 0.867 rg 1 0 0 1 237.97 750.00 Tm (SALES INVOICE) Tj ET
+0.906 0.961 0.914 rg 42.00 670.00 511.00 48.00 re f
+0.788 0.875 0.808 RG 0.5 w 42.00 670.00 m 553.00 670.00 l S
+BT /F2 8 Tf 0.392 0.443 0.420 rg 1 0 0 1 52.00 699.00 Tm (INVOICE) Tj ET
+BT /F1 9 Tf 0.098 0.137 0.118 rg 1 0 0 1 52.00 681.00 Tm (#000004) Tj ET
+BT /F2 8 Tf 0.392 0.443 0.420 rg 1 0 0 1 178.00 699.00 Tm (DATE) Tj ET
+BT /F1 9 Tf 0.098 0.137 0.118 rg 1 0 0 1 178.00 681.00 Tm (2026-12-12 15:03:19) Tj ET
+BT /F2 8 Tf 0.392 0.443 0.420 rg 1 0 0 1 341.00 699.00 Tm (CASHIER) Tj ET
+BT /F1 9 Tf 0.098 0.137 0.118 rg 1 0 0 1 341.00 681.00 Tm (bokhary) Tj ET
+BT /F2 8 Tf 0.392 0.443 0.420 rg 1 0 0 1 454.00 699.00 Tm (PAYMENT) Tj ET
+BT /F1 9 Tf 0.098 0.137 0.118 rg 1 0 0 1 454.00 681.00 Tm (Cash) Tj ET
+0.090 0.420 0.220 rg 50.00 631.00 503.00 25.00 re f
+BT /F2 9 Tf 1.000 1.000 1.000 rg 1 0 0 1 50.00 640.00 Tm (Product) Tj ET
+BT /F2 9 Tf 1.000 1.000 1.000 rg 1 0 0 1 276.00 640.00 Tm (SKU) Tj ET
+BT /F2 9 Tf 1.000 1.000 1.000 rg 1 0 0 1 369.42 640.00 Tm (Qty) Tj ET
+BT /F2 9 Tf 1.000 1.000 1.000 rg 1 0 0 1 418.40 640.00 Tm (Unit price) Tj ET
+BT /F2 9 Tf 1.000 1.000 1.000 rg 1 0 0 1 515.84 640.00 Tm (Amount) Tj ET
+BT /F1 9 Tf 0.098 0.137 0.118 rg 1 0 0 1 50.00 615.00 Tm (Cookies) Tj ET
+BT /F1 9 Tf 0.098 0.137 0.118 rg 1 0 0 1 276.00 615.00 Tm (CK001) Tj ET
+BT /F1 9 Tf 0.098 0.137 0.118 rg 1 0 0 1 379.41 615.00 Tm (4) Tj ET
+BT /F1 9 Tf 0.098 0.137 0.118 rg 1 0 0 1 444.05 615.00 Tm ($1.80) Tj ET
+BT /F1 9 Tf 0.098 0.137 0.118 rg 1 0 0 1 522.05 615.00 Tm ($7.20) Tj ET
+0.863 0.898 0.875 RG 0.5 w 50.00 607.00 m 553.00 607.00 l S
+BT /F1 9 Tf 0.392 0.443 0.420 rg 1 0 0 1 420.00 578.00 Tm (Subtotal) Tj ET
+BT /F1 9 Tf 0.392 0.443 0.420 rg 1 0 0 1 522.05 578.00 Tm ($7.20) Tj ET
+0.863 0.898 0.875 RG 0.5 w 410.00 570.00 m 545.00 570.00 l S
+BT /F1 9 Tf 0.392 0.443 0.420 rg 1 0 0 1 420.00 552.00 Tm (Discount) Tj ET
+BT /F1 9 Tf 0.392 0.443 0.420 rg 1 0 0 1 517.46 552.00 Tm (-$0.00) Tj ET
+0.863 0.898 0.875 RG 0.5 w 410.00 544.00 m 545.00 544.00 l S
+BT /F1 9 Tf 0.392 0.443 0.420 rg 1 0 0 1 420.00 526.00 Tm (Tax \(14%\)) Tj ET
+BT /F1 9 Tf 0.392 0.443 0.420 rg 1 0 0 1 522.05 526.00 Tm ($1.01) Tj ET
+0.863 0.898 0.875 RG 0.5 w 410.00 518.00 m 545.00 518.00 l S
+BT /F1 9 Tf 0.392 0.443 0.420 rg 1 0 0 1 420.00 500.00 Tm (Cash received) Tj ET
+BT /F1 9 Tf 0.392 0.443 0.420 rg 1 0 0 1 517.46 500.00 Tm ($32.00) Tj ET
+0.863 0.898 0.875 RG 0.5 w 410.00 492.00 m 545.00 492.00 l S
+BT /F1 9 Tf 0.392 0.443 0.420 rg 1 0 0 1 420.00 474.00 Tm (Change) Tj ET
+BT /F1 9 Tf 0.392 0.443 0.420 rg 1 0 0 1 517.46 474.00 Tm ($23.79) Tj ET
+0.863 0.898 0.875 RG 0.5 w 410.00 466.00 m 545.00 466.00 l S
+0.090 0.420 0.220 rg 410.00 444.00 135.00 27.00 re f
+BT /F2 10 Tf 1.000 1.000 1.000 rg 1 0 0 1 420.00 453.00 Tm (TOTAL PAID) Tj ET
+BT /F2 12 Tf 1.000 1.000 1.000 rg 1 0 0 1 512.60 453.00 Tm ($8.21) Tj ET
+BT /F1 9 Tf 0.392 0.443 0.420 rg 1 0 0 1 50.00 95.00 Tm (Thank you for shopping with FreshMart) Tj ET
+0.863 0.898 0.875 RG 0.5 w 42.00 35.00 m 553.00 35.00 l S
+BT /F1 8 Tf 0.392 0.443 0.420 rg 1 0 0 1 199.72 20.00 Tm (FreshMart POS  |  Page 1) Tj ET
+
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000000462 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R /Info << /Title (FreshMart invoice 4) >> >>
+startxref
+3766
+%%EOF
