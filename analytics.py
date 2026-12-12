@@ -21,24 +21,24 @@ def calculate_invoice(items, discount_percent=0, tax_rate=TAX_RATE):
 
 
 class Analytics:
-    def __init__(self, database):
-        self.db = database
+    def __init__(self, service):
+        self.service = service
 
     def daily_summary(self):
         today = date.today().isoformat()
-        sales = [sale for sale in self.db.get_sales(10000) if sale.created_at[:10] == today]
+        sales = [sale for sale in self.service.get_sales(10000) if sale.created_at[:10] == today]
         sale_ids = {sale.id for sale in sales}
-        items = [item for item in self.db.get_sale_items() if item.sale_id in sale_ids]
+        items = [item for item in self.service.get_sale_items() if item.sale_id in sale_ids]
         total = sum(sale.total for sale in sales)
         return DailySummary(total, len(sales), sum(i.quantity for i in items),
                             total / len(sales) if sales else 0)
 
     def top_products(self, limit=5):
         today = date.today().isoformat()
-        sales = [sale for sale in self.db.get_sales(10000) if sale.created_at[:10] == today]
+        sales = [sale for sale in self.service.get_sales(10000) if sale.created_at[:10] == today]
         sale_ids = {sale.id for sale in sales}
         totals = defaultdict(lambda: [0, 0.0])
-        for item in self.db.get_sale_items():
+        for item in self.service.get_sale_items():
             if item.sale_id in sale_ids:
                 totals[item.name][0] += item.quantity
                 totals[item.name][1] += item.price * item.quantity
@@ -48,7 +48,7 @@ class Analytics:
         )[:limit]
 
     def export_sales_csv(self):
-        folder = self.db.path.parent / "reports"
+        folder = self.service.reports_dir
         folder.mkdir(exist_ok=True)
         path = folder / f"sales_{datetime.now():%Y%m%d_%H%M%S}.csv"
         with path.open("w", newline="", encoding="utf-8-sig") as stream:
@@ -56,6 +56,6 @@ class Analytics:
             writer.writerow(("Receipt", "Date", "Cashier", "Method", "Subtotal", "Discount", "Tax", "Total"))
             writer.writerows(
                 (s.id, s.created_at, s.cashier, s.method, s.subtotal, s.discount, s.tax, s.total)
-                for s in self.db.get_sales(50000)
+                for s in self.service.get_sales(50000)
             )
         return path

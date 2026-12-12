@@ -11,7 +11,7 @@ from utils import BG, GRAY, GREEN, RED, TEXT, button, fill, label, money, select
 class ManagerPage(ctk.CTkFrame):
     def __init__(self, parent, app):
         super().__init__(parent, fg_color=BG)
-        self.app, self.analytics = app, Analytics(app.db)
+        self.app, self.analytics = app, Analytics(app.service)
         box = ctk.CTkFrame(self, fg_color="transparent")
         box.pack(fill="both", expand=True, padx=18, pady=16)
         header = ctk.CTkFrame(box, fg_color="transparent")
@@ -51,11 +51,11 @@ class ManagerPage(ctk.CTkFrame):
             self.stats[key].configure(text=str(value))
         fill(self.sales, [(s.id, (f"#{s.id}", s.created_at[11:16], s.cashier,
                                  s.method, money(s.total)), None)
-                          for s in self.app.db.get_sales(12)])
+                          for s in self.app.service.get_sales(12)])
         fill(self.top, [(i, (name, qty, money(revenue)), None)
                         for i, (name, qty, revenue) in enumerate(self.analytics.top_products(), 1)])
         fill(self.users, [(u.username, (u.username, u.name, u.role), None)
-                          for u in self.app.db.get_users()])
+                          for u in self.app.service.get_users()])
 
     def export_csv(self):
         try:
@@ -66,7 +66,7 @@ class ManagerPage(ctk.CTkFrame):
 
     def change_price(self):
         sku = (simpledialog.askstring("Change price", "Product SKU:", parent=self) or "").strip().upper()
-        product = self.app.db.get_product(sku) if sku else None
+        product = self.app.service.get_product(sku) if sku else None
         if not product:
             if sku:
                 messagebox.showerror("Price", "Product not found.", parent=self)
@@ -75,7 +75,7 @@ class ManagerPage(ctk.CTkFrame):
                                       parent=self, minvalue=0)
         if price is not None:
             try:
-                self.app.db.set_price(sku, price)
+                self.app.service.set_price(sku, price)
                 self.app.refresh_pages()
             except AppError as error:
                 messagebox.showerror("Price", str(error), parent=self)
@@ -86,7 +86,7 @@ class ManagerPage(ctk.CTkFrame):
         role = (simpledialog.askstring("Add user", "Role: manager / warehouse / cashier", parent=self) or "").strip().lower()
         password = simpledialog.askstring("Add user", "Password (4+ characters):", parent=self, show="*") or ""
         try:
-            self.app.db.add_user(username, name, role, password)
+            self.app.service.add_user(username, name, role, password)
             self.app.refresh_pages()
         except AppError as error:
             messagebox.showerror("Add user", str(error), parent=self)
@@ -106,7 +106,7 @@ class ManagerPage(ctk.CTkFrame):
             return
         if messagebox.askyesno("Delete user", f"Delete {username}?", parent=self):
             try:
-                self.app.db.delete_user(username)
+                self.app.service.delete_user(username)
                 self.app.refresh_pages()
             except AppError as error:
                 messagebox.showerror("Users", str(error), parent=self)
@@ -118,7 +118,7 @@ class ManagerPage(ctk.CTkFrame):
         password = simpledialog.askstring("Reset password", f"New password for {username}:",
                                           parent=self, show="*") or ""
         try:
-            self.app.db.reset_password(username, password)
+            self.app.service.reset_password(username, password)
             messagebox.showinfo("Password", "Password updated.", parent=self)
         except AppError as error:
             messagebox.showerror("Password", str(error), parent=self)

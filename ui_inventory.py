@@ -33,7 +33,7 @@ class WarehousePage(ctk.CTkFrame):
         self.refresh()
 
     def refresh(self):
-        products = self.app.db.get_products(self.search.get() if hasattr(self, "search") else "")
+        products = self.app.service.get_products(self.search.get() if hasattr(self, "search") else "")
         rows = []
         for p in products:
             expiry = date.fromisoformat(p.expiry_date) if p.expiry_date else None
@@ -50,7 +50,7 @@ class WarehousePage(ctk.CTkFrame):
             rows.append((p.sku, (p.sku, p.name, p.category, money(p.price), p.stock,
                                  p.expiry_date or "Not set", status), tag))
         fill(self.products, rows)
-        all_products = self.app.db.get_products()
+        all_products = self.app.service.get_products()
         values = (len(all_products), sum(0 < p.stock <= 10 for p in all_products),
                   sum(p.stock == 0 for p in all_products),
                   money(sum(p.price * p.stock for p in all_products)))
@@ -59,7 +59,7 @@ class WarehousePage(ctk.CTkFrame):
         fill(self.movements, [
             (str(i), (m["created_at"][11:19], m["sku"], f"{m['quantity_change']:+d}",
                       m["reason"], m["username"]), None)
-            for i, m in enumerate(self.app.db.get_movements(8), 1)
+            for i, m in enumerate(self.app.service.get_movements(8), 1)
         ])
 
     def selected_product(self):
@@ -78,12 +78,12 @@ class WarehousePage(ctk.CTkFrame):
     def adjust(self):
         sku = self.selected_product()
         if sku:
-            product = self.app.db.get_product(sku)
+            product = self.app.service.get_product(sku)
             amount = simpledialog.askinteger("Adjust stock", "Counted quantity:", parent=self,
                                              initialvalue=product.stock, minvalue=0)
             if amount is not None:
                 try:
-                    self.app.db.set_stock(sku, amount, self.app.user.username)
+                    self.app.service.set_stock(sku, amount, self.app.user.username)
                     self.app.refresh_pages()
                 except AppError as error:
                     messagebox.showerror("Stock", str(error), parent=self)
@@ -92,12 +92,12 @@ class WarehousePage(ctk.CTkFrame):
         sku = self.selected_product()
         if not sku:
             return
-        product = self.app.db.get_product(sku)
+        product = self.app.service.get_product(sku)
         value = simpledialog.askstring("Expiry date", "Date in YYYY-MM-DD format (blank clears it):",
                                        parent=self, initialvalue=product.expiry_date or "")
         if value is not None:
             try:
-                self.app.db.set_expiry_date(sku, value)
+                self.app.service.set_expiry_date(sku, value)
                 self.app.refresh_pages()
             except AppError as error:
                 messagebox.showerror("Expiry date", str(error), parent=self)
@@ -114,7 +114,7 @@ class WarehousePage(ctk.CTkFrame):
         if price is None or stock is None or not expiry:
             return
         try:
-            self.app.db.add_product(sku, name, category, price, stock,
+            self.app.service.add_product(sku, name, category, price, stock,
                                     self.app.user.username, expiry)
             self.app.refresh_pages()
         except AppError as error:
@@ -122,7 +122,7 @@ class WarehousePage(ctk.CTkFrame):
 
     def _change(self, sku, amount, reason):
         try:
-            self.app.db.change_stock(sku, amount, reason, self.app.user.username)
+            self.app.service.change_stock(sku, amount, reason, self.app.user.username)
             self.app.refresh_pages()
         except AppError as error:
             messagebox.showerror("Stock", str(error), parent=self)

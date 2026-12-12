@@ -3,8 +3,10 @@
 ## Files
 
 - **Presentation:** `main.py`, `ui_cashier.py`, `ui_inventory.py`, `ui_manager.py`
-- **Business:** `models.py`, `analytics.py`, `utils.py`, `exceptions.py`
-- **Storage and print:** `database.py`, `data.py`, `receipt_pdf.py`, `supermarket.db`, `receipts/`, `reports/`
+- **Business:** `models.py`, `service.py`, `analytics.py`, `utils.py`, `exceptions.py`, `receipt_pdf.py`
+- **Data:** `database.py`, `data.py`, `supermarket.db`, `receipts/`, `reports/`
+
+The UI calls `service.py` for application actions. It validates inputs, applies checkout and stock rules, builds models and reports, then asks `database.py` to persist data. `database.py` contains SQLite queries and transactions only; it does not import the UI or calculate business rules.
 
 ## Run on Windows
 

@@ -8,6 +8,7 @@ import customtkinter as ctk
 
 from database import Database
 from exceptions import AuthenticationError
+from service import FreshMartService
 from ui_cashier import POSPage
 from ui_inventory import WarehousePage
 from ui_manager import ManagerPage
@@ -23,7 +24,9 @@ ACCESS = {"manager": tuple(PAGES), "warehouse": ("Warehouse",), "cashier": ("POS
 class FreshMartApp(ctk.CTk):
     def __init__(self):
         super().__init__()
-        self.db, self.user, self._timer = Database(), None, None
+        self.database = Database()
+        self.service = FreshMartService(self.database)
+        self.user, self._timer = None, None
         self.title("FreshMart POS")
         self.geometry("1280x760")
         self.minsize(1100, 680)
@@ -57,7 +60,7 @@ class FreshMartApp(ctk.CTk):
         label(card, "Sign in to continue", 13, MUTED).pack(pady=(0, 22))
         self.username = ctk.CTkEntry(card, placeholder_text="Username", height=42, width=300)
         self.username.pack(pady=6)
-        manager = next((u.username for u in self.db.get_users() if u.role == "manager"), "manager")
+        manager = next((u.username for u in self.service.get_users() if u.role == "manager"), "manager")
         self.username.insert(0, manager)
         self.password = ctk.CTkEntry(card, placeholder_text="Password", show="*", height=42, width=300)
         self.password.pack(pady=6)
@@ -70,7 +73,8 @@ class FreshMartApp(ctk.CTk):
 
     def login(self):
         try:
-            self.user = self.db.authenticate(self.username.get(), self.password.get())
+            username, password = self.username.get(), self.password.get()
+            self.user = self.service.authenticate(username, password)
             self.show_main()
         except AuthenticationError as error:
             self.login_error.configure(text=str(error))
@@ -124,7 +128,7 @@ class FreshMartApp(ctk.CTk):
                 self.after_cancel(self._timer)
             except tk.TclError:
                 pass
-        self.db.close()
+        self.service.close()
         self.destroy()
 
 

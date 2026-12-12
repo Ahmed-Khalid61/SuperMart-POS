@@ -5,7 +5,6 @@ from pathlib import Path
 from tkinter import messagebox, simpledialog
 import webbrowser
 
-from analytics import calculate_invoice
 from exceptions import AppError
 from models import Cart
 from utils import BG, DARK, GRAY, GREEN, MUTED, RED, TEXT, button, fill, label, money, selected, table
@@ -61,21 +60,12 @@ class POSPage(ctk.CTkFrame):
                       command=self.pay).pack(fill="x", padx=20)
 
     def invoice(self):
-        try:
-            discount = float(self.discount.get() or 0)
-        except ValueError as error:
-            raise AppError("Enter a valid discount percentage.") from error
-        lines = []
-        for item in self.cart.items():
-            product = self.app.db.get_product(item.sku)
-            if product:
-                lines.append(type(item)(item.sku, item.quantity, product.name, product.price))
-        return calculate_invoice(lines, discount)
+        return self.app.service.preview_invoice(self.cart.items(), self.discount.get())
 
     def draw_cart(self):
         rows = []
         for item in self.cart.items():
-            product = self.app.db.get_product(item.sku)
+            product = self.app.service.get_product(item.sku)
             if product:
                 rows.append((item.sku, (product.name, item.sku, money(product.price),
                                          item.quantity, money(product.price * item.quantity)), None))
@@ -93,7 +83,7 @@ class POSPage(ctk.CTkFrame):
         query = self.search.get().strip()
         if not query:
             return
-        products = self.app.db.get_products(query)
+        products = self.app.service.get_products(query)
         self.search.delete(0, "end")
         exact = [p for p in products if p.sku.lower() == query.lower()]
         if exact:
@@ -120,7 +110,7 @@ class POSPage(ctk.CTkFrame):
         if not sku:
             messagebox.showinfo("Cart", "Select an item first.", parent=self)
             return
-        product = self.app.db.get_product(sku)
+        product = self.app.service.get_product(sku)
         quantity = simpledialog.askinteger("Quantity", f"Quantity for {product.name}:", parent=self,
                                            initialvalue=self.cart.quantities[sku], minvalue=1,
                                            maxvalue=max(1, product.stock))
@@ -150,8 +140,6 @@ class POSPage(ctk.CTkFrame):
             return
         try:
             invoice = self.invoice()
-            if not 0 <= float(self.discount.get() or 0) <= 100:
-                raise AppError("Discount must be between 0 and 100%.")
         except AppError as error:
             messagebox.showerror("Checkout", str(error), parent=self)
             return
@@ -166,7 +154,7 @@ class POSPage(ctk.CTkFrame):
         elif not messagebox.askyesno("Card", f"Confirm demo payment of {money(invoice.total)}?", parent=self):
             return
         try:
-            invoice = self.app.db.record_sale(self.cart.items(), method, float(self.discount.get() or 0),
+            invoice = self.app.service.record_sale(self.cart.items(), method, float(self.discount.get() or 0),
                                                self.app.user.username, cash_received=received)
         except AppError as error:
             messagebox.showerror("Checkout", str(error), parent=self)
