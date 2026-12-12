@@ -95,8 +95,8 @@ class FreshMartService:
         product = Product(sku, name, category.strip() or "General", float(price), int(stock), self._expiry(expiry_date))
         try:
             self.db.insert_product(product.sku, product.name, product.category, product.price,
-                                   product.stock, product.expiry_date, username,
-                                   datetime.now().isoformat(timespec="seconds"))
+                                    product.stock, product.expiry_date, username,
+                                    datetime.now().isoformat(timespec="seconds"))
         except sqlite3.IntegrityError as error:
             raise DuplicateRecordError("That product SKU already exists.") from error
 
@@ -202,8 +202,8 @@ class FreshMartService:
     @staticmethod
     def _invoice(row):
         return Invoice(row["id"], row["created_at"], row["cashier"], row["method"], [],
-                       row["subtotal"], row["discount"], row["tax"], row["total"],
-                       row["cash_received"], row["change_amount"])
+                        row["subtotal"], row["discount"], row["tax"], row["total"],
+                        row["cash_received"], row["change_amount"])
 
     def get_sales(self, limit=1000):
         return [self._invoice(row) for row in self.db.select_sales(limit)]
