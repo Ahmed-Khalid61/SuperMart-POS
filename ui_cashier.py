@@ -23,7 +23,7 @@ class POSPage(ctk.CTkFrame):
         bar = ctk.CTkFrame(left, fg_color="white", corner_radius=12)
         bar.pack(fill="x")
         self.search = ctk.CTkEntry(bar, placeholder_text="Scan barcode or type SKU / name",
-                                   height=44, border_width=0, font=("Segoe UI", 14))
+                                    height=44, border_width=0, font=("Segoe UI", 14))
         self.search.pack(side="left", fill="x", expand=True, padx=10, pady=6)
         self.search.bind("<Return>", lambda _e: self.add_from_search())
         button(bar, "Add", self.add_from_search, width=90).pack(side="right", padx=8)
@@ -57,7 +57,7 @@ class POSPage(ctk.CTkFrame):
         self.method.set("Cash")
         self.method.pack(fill="x", padx=20, pady=18)
         ctk.CTkButton(right, text="PAY", height=60, font=("Segoe UI", 22, "bold"),
-                      command=self.pay).pack(fill="x", padx=20)
+                        command=self.pay).pack(fill="x", padx=20)
 
     def invoice(self):
         return self.app.service.preview_invoice(self.cart.items(), self.discount.get())
@@ -112,8 +112,8 @@ class POSPage(ctk.CTkFrame):
             return
         product = self.app.service.get_product(sku)
         quantity = simpledialog.askinteger("Quantity", f"Quantity for {product.name}:", parent=self,
-                                           initialvalue=self.cart.quantities[sku], minvalue=1,
-                                           maxvalue=max(1, product.stock))
+                                            initialvalue=self.cart.quantities[sku], minvalue=1,
+                                            maxvalue=max(1, product.stock))
         if quantity is not None:
             try:
                 self.cart.set_quantity(product, quantity)
@@ -155,7 +155,7 @@ class POSPage(ctk.CTkFrame):
             return
         try:
             invoice = self.app.service.record_sale(self.cart.items(), method, float(self.discount.get() or 0),
-                                               self.app.user.username, cash_received=received)
+                                                self.app.user.username, cash_received=received)
         except AppError as error:
             messagebox.showerror("Checkout", str(error), parent=self)
             self.app.refresh_pages()
@@ -200,8 +200,8 @@ class POSPage(ctk.CTkFrame):
         totals = ctk.CTkFrame(window, fg_color="white", corner_radius=12)
         totals.pack(fill="x", padx=22, pady=8)
         for title, value in (("Subtotal", money(invoice.subtotal)),
-                             ("Discount", "-" + money(invoice.discount)),
-                             ("Tax (14%)", money(invoice.tax))):
+                                ("Discount", "-" + money(invoice.discount)),
+                                ("Tax (14%)", money(invoice.tax))):
             row = ctk.CTkFrame(totals, fg_color="transparent")
             row.pack(fill="x", padx=16, pady=3)
             label(row, title, 12, MUTED).pack(side="left")
