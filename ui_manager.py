@@ -32,7 +32,7 @@ class ManagerPage(ctk.CTkFrame):
         right.grid(row=0, column=1, sticky="nsew", padx=(6, 0))
         label(left, "Recent sales", 14, TEXT, True).pack(anchor="w")
         self.sales = table(left, ("Receipt", "Time", "Cashier", "Method", "Total"),
-                           (80, 75, 130, 70, 90), left=("Time", "Cashier", "Method"))
+                        (80, 75, 130, 70, 90), left=("Time", "Cashier", "Method"))
         label(right, "Top products today", 14, TEXT, True).pack(anchor="w")
         self.top = table(right, ("Product", "Qty", "Revenue"), (200, 60, 100), expand=False, height=5)
         bar = ctk.CTkFrame(right, fg_color="transparent")
@@ -50,12 +50,12 @@ class ManagerPage(ctk.CTkFrame):
         for key, value in zip(self.stats, values):
             self.stats[key].configure(text=str(value))
         fill(self.sales, [(s.id, (f"#{s.id}", s.created_at[11:16], s.cashier,
-                                 s.method, money(s.total)), None)
-                          for s in self.app.service.get_sales(12)])
+                                s.method, money(s.total)), None)
+                        for s in self.app.service.get_sales(12)])
         fill(self.top, [(i, (name, qty, money(revenue)), None)
                         for i, (name, qty, revenue) in enumerate(self.analytics.top_products(), 1)])
         fill(self.users, [(u.username, (u.username, u.name, u.role), None)
-                          for u in self.app.service.get_users()])
+                        for u in self.app.service.get_users()])
 
     def export_csv(self):
         try:
